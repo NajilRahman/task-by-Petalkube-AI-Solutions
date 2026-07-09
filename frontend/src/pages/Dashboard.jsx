@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
+import toast from 'react-hot-toast';
 
 const Dashboard = () => {
   const { user, token, logout } = useAuth();
@@ -10,7 +11,6 @@ const Dashboard = () => {
   const [stores, setStores] = useState([]);
   const [loading, setLoading] = useState(true);
   const [threshold, setThreshold] = useState('');
-  const [feedback, setFeedback] = useState({ type: '', message: '' });
 
   const [newProdName, setNewProdName] = useState('');
   const [newProdSku, setNewProdSku] = useState('');
@@ -91,8 +91,11 @@ const Dashboard = () => {
   }, [threshold, fetchStocks]);
 
   const showFeedback = (type, message) => {
-    setFeedback({ type, message });
-    setTimeout(() => setFeedback({ type: '', message: '' }), 5000);
+    if (type === 'success') {
+      toast.success(message);
+    } else {
+      toast.error(message);
+    }
   };
 
   const handleCreateProduct = async (e) => {
@@ -208,11 +211,6 @@ const Dashboard = () => {
       </header>
 
       <main className="content">
-        {feedback.message && (
-          <div className={`alert alert-${feedback.type}`}>
-            {feedback.message}
-          </div>
-        )}
 
         <div className={isAdmin ? "dashboard-grid" : "dashboard-single"}>
           <div className="left-panel">

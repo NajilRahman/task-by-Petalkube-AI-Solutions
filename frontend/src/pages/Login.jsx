@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import toast from 'react-hot-toast';
 
 const Login = () => {
   const { login, register } = useAuth();
@@ -9,12 +10,10 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('shopper');
   
-  const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError(null);
     setLoading(true);
 
     try {
@@ -24,7 +23,7 @@ const Login = () => {
         await login(username, password);
       }
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
     } finally {
       setLoading(false);
     }
@@ -32,7 +31,6 @@ const Login = () => {
 
   const toggleMode = () => {
     setIsRegisterMode(!isRegisterMode);
-    setError(null);
     setUsername('');
     setPassword('');
   };
@@ -47,11 +45,7 @@ const Login = () => {
             : 'Login to view and update stock levels'}
         </p>
 
-        {error && (
-          <div className="alert alert-danger">
-            {error}
-          </div>
-        )}
+
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
